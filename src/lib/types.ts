@@ -71,3 +71,12 @@ export interface ContentVersion {
   version: string;
 }
 
+export interface ProjectItem {
+  id: string;
+  name: string;
+  url: string;
+  avatarUrl?: string | null;
+  sortOrder: number;
+  creationTime: string;
+}
+

@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { href: "/?type=2", label: "日记" },
   { href: "/?type=1", label: "随想" },
   { href: "/deadlines", label: "Deadline" },
+  { href: "/projects", label: "项目" },
 ];
 
 async function signInWithGithub() {
