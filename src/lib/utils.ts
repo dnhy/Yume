@@ -42,6 +42,14 @@ export function formatRelative(iso: string) {
   return format(new Date(iso), "yyyy-MM-dd");
 }
 
+export function formatCompactDate(iso: string) {
+  return format(new Date(iso), "MM·dd");
+}
+
+export function formatMonthDay(iso: string) {
+  return format(new Date(iso), "MM/dd");
+}
+
 export interface TimelineGroup {
   key: string;
   label: string;
@@ -70,8 +78,31 @@ export function groupByMonth(items: PostListItem[]): TimelineGroup[] {
   return Array.from(groups.values());
 }
 
-export function buildQuery(params: Record<string, string | number | undefined | null>) {
-  const search = new URLSearchParams();
+export interface YearGroup {
+  key: string;
+  label: string;
+  items: PostListItem[];
+}
+
+export function groupByYear(items: PostListItem[]): YearGroup[] {
+  const groups = new Map<string, YearGroup>();
+
+  for (const item of items) {
+    const date = new Date(item.occurredAt);
+    const key = format(date, "yyyy");
+    const existing = groups.get(key);
+
+    if (existing) {
+      existing.items.push(item);
+    } else {
+      groups.set(key, { key, label: key, items: [item] });
+    }
+  }
+
+  return Array.from(groups.values());
+}
+
+export function buildQuery(params: Record<string, string | number | undefined | null>) {  const search = new URLSearchParams();
 
   for (const [key, value] of Object.entries(params)) {
     if (value === undefined || value === null || value === "") continue;

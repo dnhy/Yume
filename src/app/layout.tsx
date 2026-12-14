@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     default: "dnhy-space",
     template: "%s · dnhy-space",
   },
-  description: "记录日程、随想与日记的个人空间。",
+  description: "记录日程、随想、手记与文稿的个人空间。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -16,8 +16,9 @@ interface HomeSearchParams {
 
 const FILTERS = [
   { value: undefined, label: "全部" },
-  { value: "2", label: "日记" },
   { value: "1", label: "随想" },
+  { value: "2", label: "手记" },
+  { value: "3", label: "文稿" },
 ] as const;
 
 export default async function HomePage({
@@ -27,7 +28,9 @@ export default async function HomePage({
 }) {
   const params = await searchParams;
   const type =
-    params.type === "1" || params.type === "2" ? params.type : undefined;
+    params.type === "1" || params.type === "2" || params.type === "3"
+      ? params.type
+      : undefined;
   const skip = Math.max(Number(params.skip ?? 0) || 0, 0);
 
   const [dataResult, version] = await Promise.all([
@@ -64,7 +67,7 @@ export default async function HomePage({
           dnhy-space
         </h1>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
-          日程、随想与日记。按时间向下排列，想到什么就写什么。
+          日程、随想、手记与文稿。按时间向下排列，想到什么就写什么。
         </p>
       </section>
 
@@ -145,7 +148,7 @@ export default async function HomePage({
         endpoint="/api/posts/version"
         initialVersion={version}
         refreshingLabel="正在同步最新内容"
-        updatedLabel="日记与随想已更新"
+        updatedLabel="随想、手记与文稿已更新"
       />
     </div>
   );

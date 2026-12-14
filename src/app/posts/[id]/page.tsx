@@ -81,6 +81,17 @@ export default async function PostPage({ params }: PostPageProps) {
           <span className="rounded border border-border-subtle px-1.5 py-0.5">
             {POST_TYPE_LABEL[post.type]}
           </span>
+          {post.collectionId && post.collectionName ? (
+            <Link
+              href={`/collections/${post.collectionId}`}
+              className="rounded border border-border-subtle px-1.5 py-0.5 transition-colors hover:text-foreground"
+            >
+              {post.collectionIcon && !post.collectionIcon.startsWith("http")
+                ? `${post.collectionIcon} `
+                : ""}
+              {post.collectionName}
+            </Link>
+          ) : null}
           <span>{formatDateTime(post.occurredAt)}</span>
           <span>·</span>
           <span>{post.commentCount} 条评论</span>

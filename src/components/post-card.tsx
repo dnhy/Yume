@@ -31,13 +31,21 @@ export function PostCard({ post, showDate = true }: PostCardProps) {
           <span
             className={cn(
               "rounded border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide",
-              post.type === 2
-                ? "border-border-strong text-muted-strong"
-                : "border-border-subtle text-muted",
+              post.type === 1
+                ? "border-border-subtle text-muted"
+                : "border-border-strong text-muted-strong",
             )}
           >
             {POST_TYPE_LABEL[post.type]}
           </span>
+          {post.collectionName ? (
+            <span className="rounded border border-border-subtle px-1.5 py-0.5 font-mono text-[10px] text-muted">
+              {post.collectionIcon && !post.collectionIcon.startsWith("http")
+                ? `${post.collectionIcon} `
+                : ""}
+              {post.collectionName}
+            </span>
+          ) : null}
           {post.visibility === 1 ? (
             <span className="rounded border border-border-subtle px-1.5 py-0.5 font-mono text-[10px] text-muted">
               私密
